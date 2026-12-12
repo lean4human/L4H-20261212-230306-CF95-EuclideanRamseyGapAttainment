@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For fixed $u$, the expression being maximized is continuous and $p$ -periodic in $\\beta$, so the maximum is attained.",
+      "id": "source-claim",
+      "lean_fragment": "def ramseyGapAttainment : Prop :=\n  ∀ p M : ℕ, 2 ≤ p → 2 ≤ M → ∀ u : ℝ,\n    Continuous (ramseyCircleGap p M u) ∧ Function.Periodic (ramseyCircleGap p M u) p ∧\n    ∃ β : ℝ, ramseyMaxGap p M u = ramseyCircleGap p M u β",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e29500542789278999bbf3d6a553ec8c2870f563",
+  "reading": {
+    "en": {
+      "contribution": "The proposition freezes the stated conclusion and its applicable range.",
+      "credit": "The cited paper proves this statement using the methods at the given locator.",
+      "motivation": "Attainment of the largest circular gap.",
+      "statement": "For fixed positive period and at least two parameters, the largest circular gap varies continuously and periodically with the linear coefficient, and attains its maximum.",
+      "title": "Attainment of the largest circular gap"
+    },
+    "zh": {
+      "contribution": "固定原文结论及其适用范围。",
+      "credit": "原论文在所列位置给出陈述与证明。",
+      "motivation": "最大圆周间隙的取得。",
+      "statement": "周期固定且至少有两个采样下标时，最大圆周间隙随一次项系数连续且周期变化，并取得最大值。",
+      "title": "最大圆周间隙的取得"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-230306-CF95-EuclideanRamseyGapAttainment",
+  "review_scope": {
+    "boundary_cases": "Check positive dimensions and lengths and the endpoints included by each exact source definition.",
+    "correspondence": {
+      "conclusion": "For fixed positive period and at least two parameters, the largest circular gap varies continuously and periodically with the linear coefficient, and attains its maximum.",
+      "correspondence": "The frozen target is the closed declaration ramseyGapAttainment.",
+      "definitions": "Progressions are indexed by their finite length. Squared spacings and circular gaps are those in the cited section.",
+      "hypotheses": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+      "reviewer": "site-review-e9RGr4spHflswQETDWvZzTUApqJ_uE9TU-X02qnqO4o",
+      "scope": "Section 2.1, maximum in equation 6, page 3",
+      "source_statement": "For fixed $u$, the expression being maximized is continuous and $p$ -periodic in $\\beta$, so the maximum is attained."
+    },
+    "dependencies": "The admitted Mathlib real, finite-set and Euclidean-space definitions.",
+    "domains": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+    "nonvacuity": "The paper specifies nonempty input ranges for the displayed proposition.",
+    "preparer": "site-publication-e29500542789278999bbf3d6a553ec8c2870f563",
+    "reviewer": "site-review-e9RGr4spHflswQETDWvZzTUApqJ_uE9TU-X02qnqO4o",
+    "source_sha256": "c6a22315e18667f21ebeeb52dcfcd2f33101b21c6f0c53f4322df633b02f5270",
+    "target_digest": "2bbe36143f868b5b078797ef794f4eb4962cb511a5cc6c50de14450e5f5bea9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hei Chun Leung",
+      "Chi Hoi Yip"
+    ],
+    "locator": "Section 2.1, maximum in equation 6, page 3",
+    "path": "README.md",
+    "prior_credit": "The cited paper proves this statement using the methods at the given locator.",
+    "revision": "e29500542789278999bbf3d6a553ec8c2870f563",
+    "sha256": "c6a22315e18667f21ebeeb52dcfcd2f33101b21c6f0c53f4322df633b02f5270"
+  },
+  "source_digest": "c6a22315e18667f21ebeeb52dcfcd2f33101b21c6f0c53f4322df633b02f5270",
+  "sources": {
+    "README.md": {
+      "sha256": "c6a22315e18667f21ebeeb52dcfcd2f33101b21c6f0c53f4322df633b02f5270"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def ramseyResidue (p x : ℝ) : ℝ := x - (⌊x/p⌋ : ℝ) * p\n\nnoncomputable def ramseyCircleGap (p : ℝ) (m : ℕ) (u β : ℝ) : ℝ := by\n  classical\n  let xs := ((Finset.range m).image fun k =>\n    ramseyResidue p (-u*(k : ℝ)^2-β*k)).sort (· ≤ ·)\n  let adjacent := (xs.zip xs.tail).map (fun pair => pair.2-pair.1)\n  exact (adjacent ++ [p + xs.headD 0 - xs.getLastD 0]).foldl max 0\n\nnoncomputable def ramseyMaxGap (p : ℝ) (m : ℕ) (u : ℝ) : ℝ :=\n  sSup (Set.range fun β : ℝ => ramseyCircleGap p m u β)\n\ndef ramseyGapAttainment : Prop :=\n  ∀ p M : ℕ, 2 ≤ p → 2 ≤ M → ∀ u : ℝ,\n    Continuous (ramseyCircleGap p M u) ∧ Function.Periodic (ramseyCircleGap p M u) p ∧\n    ∃ β : ℝ, ramseyMaxGap p M u = ramseyCircleGap p M u β\n\ndef wishpool_target_prop : Prop :=\n  ramseyGapAttainment\n",
+    "state": "preparing",
+    "target_digest": "2bbe36143f868b5b078797ef794f4eb4962cb511a5cc6c50de14450e5f5bea9d"
+  },
+  "target_id": "proposition"
+}
