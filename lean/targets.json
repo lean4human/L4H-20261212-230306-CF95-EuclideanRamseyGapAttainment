@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-230306-CF95-EuclideanRamseyGapAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For fixed positive period and at least two parameters, the largest circular gap varies continuously and periodically with the linear coefficient, and attains its maximum.",
+          "title": "Attainment of the largest circular gap",
+          "value": "Attainment of the largest circular gap."
+        },
+        "zh": {
+          "statement": "周期固定且至少有两个采样下标时，最大圆周间隙随一次项系数连续且周期变化，并取得最大值。",
+          "title": "最大圆周间隙的取得",
+          "value": "最大圆周间隙的取得。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hei Chun Leung",
+          "Chi Hoi Yip"
+        ],
+        "locator": "Section 2.1, maximum in equation 6, page 3",
+        "path": "README.md",
+        "prior_credit": "The cited paper proves this statement using the methods at the given locator.",
+        "revision": "e29500542789278999bbf3d6a553ec8c2870f563",
+        "sha256": "c6a22315e18667f21ebeeb52dcfcd2f33101b21c6f0c53f4322df633b02f5270"
+      },
+      "state": "preparing",
+      "target_digest": "2bbe36143f868b5b078797ef794f4eb4962cb511a5cc6c50de14450e5f5bea9d"
+    }
+  }
 }
