@@ -24,6 +24,30 @@
           "value": "最大圆周间隙的取得。"
         }
       },
+      "review": {
+        "boundary_cases": "Check positive dimensions and lengths and the endpoints included by each exact source definition.",
+        "correspondence": {
+          "conclusion": "For fixed positive period and at least two parameters, the largest circular gap varies continuously and periodically with the linear coefficient, and attains its maximum.",
+          "correspondence": "The frozen target is the closed declaration ramseyGapAttainment.",
+          "definitions": "Progressions are indexed by their finite length. Squared spacings and circular gaps are those in the cited section.",
+          "hypotheses": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+          "reviewer": "site-review-e9RGr4spHflswQETDWvZzTUApqJ_uE9TU-X02qnqO4o",
+          "scope": "Section 2.1, maximum in equation 6, page 3",
+          "source_statement": "For fixed $u$, the expression being maximized is continuous and $p$ -periodic in $\\beta$, so the maximum is attained."
+        },
+        "dependencies": "The admitted Mathlib real, finite-set and Euclidean-space definitions.",
+        "domains": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+        "evidence": {
+          "audit_sha256": "cca39e84832eed36c13f230c47607a970cf7ed5af90e5f661047cdf1c7a063bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be098355ed839c8710a0ddf7c93d53ca34116a0ecf2433d6eea3e380920c55fb"
+        },
+        "nonvacuity": "The paper specifies nonempty input ranges for the displayed proposition.",
+        "preparer": "site-publication-e29500542789278999bbf3d6a553ec8c2870f563",
+        "reviewer": "site-review-e9RGr4spHflswQETDWvZzTUApqJ_uE9TU-X02qnqO4o",
+        "source_sha256": "c6a22315e18667f21ebeeb52dcfcd2f33101b21c6f0c53f4322df633b02f5270",
+        "target_digest": "2bbe36143f868b5b078797ef794f4eb4962cb511a5cc6c50de14450e5f5bea9d"
+      },
       "source": {
         "authors": [
           "Hei Chun Leung",
@@ -35,7 +59,7 @@
         "revision": "e29500542789278999bbf3d6a553ec8c2870f563",
         "sha256": "c6a22315e18667f21ebeeb52dcfcd2f33101b21c6f0c53f4322df633b02f5270"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bbe36143f868b5b078797ef794f4eb4962cb511a5cc6c50de14450e5f5bea9d"
     }
   }
