@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When all points coincide the only wrap gap has length p. Crossing a representative seam changes the ordering while preserving the circular gap.",
+      "clause": "source-claim",
+      "conclusion": "The gap as a function of the linear coefficient is continuous, has period p, and attains its supremum.",
+      "definitions": "Real residues lie between zero and p. The sorted distinct residues produce adjacent gaps and one wrap gap.",
+      "dependencies": "Real floor, sorted Finsets, continuity and compactness on a closed period interval suffice to model the assertion.",
+      "hypotheses": "The positive integer modulus and at least two sampled indices ensure a nonempty sample even when several residues coincide.",
+      "nonvacuity": "At p and M equal to two and both coefficients zero, the single residue is zero and attains gap two.",
+      "quantifiers": "Integers p and M are natural values at least two. For each real u the function of the real linear coefficient is audited.",
+      "scope_and_credit": "Leung and Yip assert attainment in the paragraph defining equation 6. The definition singles out the same finite circle function.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be098355ed839c8710a0ddf7c93d53ca34116a0ecf2433d6eea3e380920c55fb",
+  "repository": "lean4human/L4H-20261212-230306-CF95-EuclideanRamseyGapAttainment",
+  "reviewer_operation": "site-review-e9RGr4spHflswQETDWvZzTUApqJ_uE9TU-X02qnqO4o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 3 immediately after equation 6 makes the fixed quadratic coefficient and varying linear coefficient explicit. The Lean sort and wrap term define the gap of the finite set on the circle.",
+  "source_digest": "c6a22315e18667f21ebeeb52dcfcd2f33101b21c6f0c53f4322df633b02f5270",
+  "target_id": "proposition"
+}
